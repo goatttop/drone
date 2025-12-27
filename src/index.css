@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #213547;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* 自定义按钮样式 */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500 active:bg-blue-800;
+}
+
+.btn-secondary {
+  @apply bg-gray-600 hover:bg-gray-700 text-white focus:ring-gray-500 active:bg-gray-800;
+}
+
+.btn-success {
+  @apply bg-green-600 hover:bg-green-700 text-white focus:ring-green-500 active:bg-green-800;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 active:bg-red-800;
+}
+
+/* 卡片样式 */
+.card {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transition-all duration-200 hover:shadow-lg;
+}
+
+/* 表单样式 */
+.form-input {
+  @apply w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+}
+
+/* 导航菜单样式 */
+.nav-item {
+  @apply px-3 py-2 rounded-md text-sm font-medium transition-all duration-200;
+}
+
+.nav-item:hover {
+  @apply bg-gray-100 dark:bg-gray-700;
+}
+
+.nav-item.active {
+  @apply bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300;
+}
+
+/* 标签和状态元素样式 */
+span[class*="rounded-full"],
+span[class*="bg-"] {
+  @apply whitespace-nowrap inline-flex items-center justify-center;
+}
+
+/* 表格单元格样式 */
+td,
+th {
+  @apply whitespace-nowrap;
+}
+
+/* 按钮样式增强 */
+.btn {
+  @apply whitespace-nowrap;
+}

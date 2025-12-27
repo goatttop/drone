@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录测试</title>
+    <script>
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:5174/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username: 'admin', password: 'admin123' })
+                });
+                
+                console.log('响应状态:', response.status);
+                console.log('响应头:', Object.fromEntries(response.headers.entries()));
+                
+                // 尝试获取响应文本
+                const text = await response.text();
+                console.log('响应文本:', text);
+                
+                // 尝试解析JSON
+                if (text) {
+                    try {
+                        const data = JSON.parse(text);
+                        console.log('解析后的JSON:', data);
+                    } catch (jsonError) {
+                        console.error('JSON解析错误:', jsonError);
+                    }
+                } else {
+                    console.log('响应体为空');
+                }
+            } catch (error) {
+                console.error('请求失败:', error);
+            }
+        }
+        
+        // 页面加载时执行测试
+        window.onload = testLogin;
+    </script>
+</head>
+<body>
+    <h1>登录测试</h1>
+    <p>请打开浏览器控制台查看测试结果</p>
+</body>
+</html>

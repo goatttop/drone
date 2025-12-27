@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务数据持久性测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .task-list {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .task-item {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>任务数据持久性测试</h1>
+        
+        <div class="status">
+            <h3>测试说明</h3>
+            <p>本页面用于测试无人机任务调度系统的数据持久性。请按照以下步骤进行测试：</p>
+            <ol>
+                <li>点击「查看当前任务列表」查看初始任务</li>
+                <li>点击「添加测试任务」创建新任务</li>
+                <li>刷新页面，点击「查看当前任务列表」验证任务是否保留</li>
+                <li>点击「删除所有任务」清空任务列表</li>
+                <li>再次刷新页面，验证任务列表是否为空</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>1. 任务管理</h3>
+            <div>
+                <button onclick="viewTasks()">查看当前任务列表</button>
+                <button onclick="addTestTask()">添加测试任务</button>
+                <button onclick="deleteAllTasks()">删除所有任务</button>
+                <button onclick="clearStorage()">清空localStorage</button>
+            </div>
+            <div class="task-list" id="taskList">
+                任务列表将显示在这里...
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. 模拟页面切换</h3>
+            <div>
+                <button onclick="simulatePageNavigation()">模拟页面切换</button>
+            </div>
+            <div class="status" id="navigationStatus">
+                点击按钮模拟页面切换...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 查看当前任务列表
+        function viewTasks() {
+            try {
+                const storedTasks = localStorage.getItem('droneTasks');
+                const taskList = document.getElementById('taskList');
+                
+                if (storedTasks) {
+                    const tasks = JSON.parse(storedTasks);
+                    if (tasks.length > 0) {
+                        taskList.innerHTML = tasks.map(task => `
+                            <div class="task-item">
+                                <strong>${task.name}</strong> (ID: ${task.id})<br>
+                                状态: ${task.status}, 优先级: ${task.priority}<br>
+                                创建时间: ${new Date(task.createdAt).toLocaleString()}
+                            </div>
+                        `).join('');
+                    } else {
+                        taskList.innerHTML = '<span class="error">任务列表为空</span>';
+                    }
+                } else {
+                    taskList.innerHTML = '<span class="error">localStorage中没有任务数据</span>';
+                }
+            } catch (error) {
+                document.getElementById('taskList').innerHTML = `<span class="error">查看任务失败: ${error.message}</span>`;
+            }
+        }
+        
+        // 添加测试任务
+        function addTestTask() {
+            try {
+                // 获取当前任务列表
+                const storedTasks = localStorage.getItem('droneTasks');
+                const tasks = storedTasks ? JSON.parse(storedTasks) : [];
+                
+                // 创建新测试任务
+                const newTask = {
+                    id: Date.now().toString(),
+                    name: `测试任务-${Date.now()}`,
+                    description: `这是一个测试任务，创建于 ${new Date().toLocaleString()}`,
+                    status: 'pending',
+                    priority: Math.random() > 0.66 ? 'high' : Math.random() > 0.5 ? 'medium' : 'low',
+                    droneId: '1',
+                    droneName: '无人机1',
+                    routeId: '1',
+                    routeName: '航线1',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    progress: 0
+                };
+                
+                // 添加到任务列表
+                tasks.unshift(newTask);
+                
+                // 保存到localStorage
+                localStorage.setItem('droneTasks', JSON.stringify(tasks));
+                
+                // 显示成功消息
+                viewTasks();
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'success';
+                statusDiv.innerHTML = `✅ 成功添加测试任务: ${newTask.name}`;
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            } catch (error) {
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = `❌ 添加任务失败: ${error.message}`;
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            }
+        }
+        
+        // 删除所有任务
+        function deleteAllTasks() {
+            try {
+                localStorage.setItem('droneTasks', JSON.stringify([]));
+                viewTasks();
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'success';
+                statusDiv.innerHTML = '✅ 成功删除所有任务';
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            } catch (error) {
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = `❌ 删除任务失败: ${error.message}`;
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            }
+        }
+        
+        // 清空localStorage
+        function clearStorage() {
+            try {
+                localStorage.removeItem('droneTasks');
+                viewTasks();
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'success';
+                statusDiv.innerHTML = '✅ 成功清空localStorage';
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            } catch (error) {
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = `❌ 清空localStorage失败: ${error.message}`;
+                document.body.appendChild(statusDiv);
+                setTimeout(() => statusDiv.remove(), 3000);
+            }
+        }
+        
+        // 模拟页面切换
+        function simulatePageNavigation() {
+            const status = document.getElementById('navigationStatus');
+            status.innerHTML = '<span class="success">✅ 模拟页面切换... 1秒后返回</span>';
+            
+            // 保存当前任务数
+            const currentTasks = localStorage.getItem('droneTasks');
+            const taskCount = currentTasks ? JSON.parse(currentTasks).length : 0;
+            
+            // 1秒后返回
+            setTimeout(() => {
+                // 重新获取任务数
+                const afterTasks = localStorage.getItem('droneTasks');
+                const afterTaskCount = afterTasks ? JSON.parse(afterTasks).length : 0;
+                
+                if (taskCount === afterTaskCount) {
+                    status.innerHTML = `<span class="success">✅ 页面切换测试成功！任务数保持一致: ${taskCount} → ${afterTaskCount}</span>`;
+                } else {
+                    status.innerHTML = `<span class="error">❌ 页面切换测试失败！任务数不一致: ${taskCount} → ${afterTaskCount}</span>`;
+                }
+            }, 1000);
+        }
+        
+        // 页面加载时自动查看任务列表
+        window.onload = viewTasks;
+    </script>
+</body>
+</html>

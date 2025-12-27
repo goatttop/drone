@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史数据查询测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .test-result {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e8f5e8;
+            border: 1px solid #c8e6c9;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            background-color: #ffebee;
+            border: 1px solid #ffcdd2;
+        }
+        .success {
+            background-color: #e8f5e8;
+            border: 1px solid #c8e6c9;
+        }
+    </style>
+</head>
+<body>
+    <h1>历史数据查询功能测试</h1>
+    
+    <div class="test-section">
+        <h2>测试1: 初始化测试</h2>
+        <button onclick="testInitialization()">开始测试</button>
+        <div id="test1-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试2: 历史数据保存与查询</h2>
+        <button onclick="testHistoryDataSaveAndQuery()">开始测试</button>
+        <div id="test2-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试3: 时间范围查询</h2>
+        <button onclick="testTimeRangeQuery()">开始测试</button>
+        <div id="test3-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试4: 风机统计数据</h2>
+        <button onclick="testWindTurbineStats()">开始测试</button>
+        <div id="test4-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试5: 历史数据清理</h2>
+        <button onclick="testDataCleanup()">开始测试</button>
+        <div id="test5-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试6: localStorage数据验证</h2>
+        <button onclick="testLocalStorageData()">开始测试</button>
+        <div id="test6-result" class="test-result"></div>
+    </div>
+    
+    <script>
+        // 模拟环境
+        const localStorage = window.localStorage;
+        
+        // 测试1: 初始化测试
+        function testInitialization() {
+            const resultDiv = document.getElementById('test1-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 检查localStorage是否可用
+                localStorage.setItem('test-key', 'test-value');
+                const testValue = localStorage.getItem('test-key');
+                localStorage.removeItem('test-key');
+                
+                if (testValue === 'test-value') {
+                    resultDiv.className = 'test-result success';
+                    resultDiv.innerHTML = '✓ 初始化测试通过\n- localStorage可用\n- 数据读写正常';
+                } else {
+                    resultDiv.className = 'test-result error';
+                    resultDiv.innerHTML = '✗ 初始化测试失败\n- localStorage读写异常';
+                }
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 初始化测试失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 测试2: 历史数据保存与查询
+        function testHistoryDataSaveAndQuery() {
+            const resultDiv = document.getElementById('test2-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 模拟历史数据
+                const mockHistoryData = {
+                    windTurbineTrendData: [
+                        {
+                            id: '风机1-1732915200000',
+                            windTurbineName: '风机1',
+                            time: '2025-01-01 00:00:00',
+                            power: 4250,
+                            windSpeed: 8.5,
+                            temperature: 42,
+                            vibration: 0.35,
+                            status: '正常'
+                        },
+                        {
+                            id: '风机1-1732918800000',
+                            windTurbineName: '风机1',
+                            time: '2025-01-01 01:00:00',
+                            power: 4300,
+                            windSpeed: 9.0,
+                            temperature: 43,
+                            vibration: 0.36,
+                            status: '正常'
+                        },
+                        {
+                            id: '风机2-1732915200000',
+                            windTurbineName: '风机2',
+                            time: '2025-01-01 00:00:00',
+                            power: 4320,
+                            windSpeed: 9.2,
+                            temperature: 43,
+                            vibration: 0.32,
+                            status: '正常'
+                        }
+                    ],
+                    updateTime: '2025-01-01 01:00:00'
+                };
+                
+                // 保存模拟数据到localStorage
+                localStorage.setItem('analysisHistoryData', JSON.stringify(mockHistoryData));
+                
+                // 验证数据保存
+                const savedData = JSON.parse(localStorage.getItem('analysisHistoryData'));
+                
+                if (savedData && savedData.windTurbineTrendData.length === 3) {
+                    resultDiv.className = 'test-result success';
+                    resultDiv.innerHTML = '✓ 历史数据保存与查询测试通过\n- 数据成功保存到localStorage\n- 保存的数据数量: 3\n- 数据结构正确';
+                } else {
+                    resultDiv.className = 'test-result error';
+                    resultDiv.innerHTML = '✗ 历史数据保存与查询测试失败\n- 数据保存异常';
+                }
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 历史数据保存与查询测试失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 测试3: 时间范围查询
+        function testTimeRangeQuery() {
+            const resultDiv = document.getElementById('test3-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 获取保存的数据
+                const savedData = JSON.parse(localStorage.getItem('analysisHistoryData'));
+                
+                if (!savedData) {
+                    resultDiv.className = 'test-result error';
+                    resultDiv.innerHTML = '✗ 时间范围查询测试失败\n- 没有找到历史数据，请先运行测试2';
+                    return;
+                }
+                
+                // 模拟时间范围查询
+                const startTime = '2025-01-01 00:00:00';
+                const endTime = '2025-01-01 00:59:59';
+                
+                const start = new Date(startTime).getTime();
+                const end = new Date(endTime).getTime();
+                
+                const filteredData = savedData.windTurbineTrendData
+                    .filter(data => {
+                        const dataTime = new Date(data.time).getTime();
+                        return dataTime >= start && dataTime <= end;
+                    });
+                
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `✓ 时间范围查询测试通过\n- 查询时间范围: ${startTime} 至 ${endTime}\n- 查询结果数量: ${filteredData.length}\n- 结果详情:\n${JSON.stringify(filteredData, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 时间范围查询测试失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 测试4: 风机统计数据
+        function testWindTurbineStats() {
+            const resultDiv = document.getElementById('test4-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 获取保存的数据
+                const savedData = JSON.parse(localStorage.getItem('analysisHistoryData'));
+                
+                if (!savedData) {
+                    resultDiv.className = 'test-result error';
+                    resultDiv.innerHTML = '✗ 风机统计数据测试失败\n- 没有找到历史数据，请先运行测试2';
+                    return;
+                }
+                
+                // 模拟统计计算
+                const stats = {};
+                
+                savedData.windTurbineTrendData.forEach(data => {
+                    if (!stats[data.windTurbineName]) {
+                        stats[data.windTurbineName] = {
+                            averagePower: 0,
+                            maxPower: 0,
+                            minPower: Infinity,
+                            count: 0
+                        };
+                    }
+                    
+                    const turbineStats = stats[data.windTurbineName];
+                    turbineStats.count += 1;
+                    turbineStats.averagePower += data.power;
+                    turbineStats.maxPower = Math.max(turbineStats.maxPower, data.power);
+                    turbineStats.minPower = Math.min(turbineStats.minPower, data.power);
+                });
+                
+                // 计算平均值
+                Object.keys(stats).forEach(key => {
+                    const turbineStats = stats[key];
+                    if (turbineStats.count > 0) {
+                        turbineStats.averagePower = Math.round(turbineStats.averagePower / turbineStats.count);
+                        delete turbineStats.count;
+                    }
+                });
+                
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `✓ 风机统计数据测试通过\n- 统计结果:\n${JSON.stringify(stats, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 风机统计数据测试失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 测试5: 历史数据清理
+        function testDataCleanup() {
+            const resultDiv = document.getElementById('test5-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 获取保存的数据
+                let savedData = JSON.parse(localStorage.getItem('analysisHistoryData'));
+                
+                if (!savedData) {
+                    resultDiv.className = 'test-result error';
+                    resultDiv.innerHTML = '✗ 历史数据清理测试失败\n- 没有找到历史数据，请先运行测试2';
+                    return;
+                }
+                
+                const initialCount = savedData.windTurbineTrendData.length;
+                
+                // 模拟清理7天前的数据
+                const sevenDaysAgo = new Date();
+                sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+                const cutoffTime = sevenDaysAgo.getTime();
+                
+                savedData.windTurbineTrendData = savedData.windTurbineTrendData
+                    .filter(data => new Date(data.time).getTime() >= cutoffTime);
+                
+                const removedCount = initialCount - savedData.windTurbineTrendData.length;
+                
+                // 保存清理后的数据
+                localStorage.setItem('analysisHistoryData', JSON.stringify(savedData));
+                
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `✓ 历史数据清理测试通过\n- 清理前数据数量: ${initialCount}\n- 清理后数据数量: ${savedData.windTurbineTrendData.length}\n- 清理的数据数量: ${removedCount}`;
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 历史数据清理测试失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 测试6: localStorage数据验证
+        function testLocalStorageData() {
+            const resultDiv = document.getElementById('test6-result');
+            resultDiv.innerHTML = '测试中...';
+            
+            try {
+                // 获取所有相关的localStorage数据
+                const keys = ['analysisHistoryData', 'droneTasks', 'equipmentData', 'inspectionReports'];
+                const storageData = {};
+                
+                keys.forEach(key => {
+                    const value = localStorage.getItem(key);
+                    if (value) {
+                        try {
+                            storageData[key] = {
+                                exists: true,
+                                type: 'JSON',
+                                content: JSON.parse(value),
+                                size: value.length
+                            };
+                        } catch {
+                            storageData[key] = {
+                                exists: true,
+                                type: 'string',
+                                content: value,
+                                size: value.length
+                            };
+                        }
+                    } else {
+                        storageData[key] = {
+                            exists: false
+                        };
+                    }
+                });
+                
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `✓ localStorage数据验证通过\n- 存储数据概览:\n${JSON.stringify(storageData, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ localStorage数据验证失败\n- 错误信息: ${error.message}`;
+            }
+        }
+        
+        // 页面加载时自动运行测试1
+        window.onload = function() {
+            testInitialization();
+        };
+    </script>
+</body>
+</html>

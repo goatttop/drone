@@ -1,0 +1,332 @@
+{
+  "type": "FeatureCollection",
+  "name": "windfarm",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场边界",
+        "type": "boundary",
+        "area": 500000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.19, 40.82],
+            [116.24, 40.82],
+            [116.24, 40.78],
+            [116.19, 40.78],
+            [116.19, 40.82]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场主道路",
+        "type": "road",
+        "class": "primary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.19, 40.80],
+          [116.24, 40.80]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路1",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.20, 40.80],
+          [116.20, 40.82]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路2",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.21, 40.80],
+          [116.21, 40.82]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路3",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.22, 40.80],
+          [116.22, 40.78]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路4",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.23, 40.80],
+          [116.23, 40.82]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "湖泊",
+        "type": "water"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.205, 40.802],
+            [116.208, 40.802],
+            [116.208, 40.80],
+            [116.205, 40.80],
+            [116.205, 40.802]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "植被区1",
+        "type": "vegetation",
+        "density": "high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.195, 40.805],
+            [116.198, 40.805],
+            [116.198, 40.803],
+            [116.195, 40.803],
+            [116.195, 40.805]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "植被区2",
+        "type": "vegetation",
+        "density": "medium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.222, 40.805],
+            [116.225, 40.805],
+            [116.225, 40.803],
+            [116.222, 40.803],
+            [116.222, 40.805]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "控制中心",
+        "type": "building",
+        "function": "control"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.21, 40.80]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "无人机停机坪",
+        "type": "building",
+        "function": "drone_base"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.205, 40.80]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "主变电站",
+        "type": "building",
+        "function": "substation"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.215, 40.80]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "办公区",
+        "type": "building",
+        "function": "office"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.20, 40.79]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "气象站",
+        "type": "building",
+        "function": "weather_station"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.23, 40.81]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "集电线路1",
+        "type": "power_line",
+        "voltage": "35kV"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.215, 40.80],
+          [116.21, 40.81],
+          [116.215, 40.815],
+          [116.22, 40.81]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "集电线路2",
+        "type": "power_line",
+        "voltage": "35kV"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.215, 40.80],
+          [116.205, 40.81],
+          [116.20, 40.815],
+          [116.195, 40.81]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器1",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.21, 40.81]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器2",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.215, 40.815]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器3",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.22, 40.81]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器4",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.205, 40.81]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器5",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.20, 40.815]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "箱式变压器6",
+        "type": "equipment",
+        "function": "transformer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.195, 40.81]
+      }
+    }
+  ]
+}

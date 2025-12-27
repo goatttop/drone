@@ -1,0 +1,187 @@
+{
+  "type": "FeatureCollection",
+  "name": "windfarm",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场边界",
+        "type": "boundary",
+        "area": 500000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.19, 40.81],
+            [116.23, 40.81],
+            [116.23, 40.79],
+            [116.19, 40.79],
+            [116.19, 40.81]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场主道路",
+        "type": "road",
+        "class": "primary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.19, 40.80],
+          [116.23, 40.80]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路1",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.20, 40.80],
+          [116.20, 40.81]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路2",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.21, 40.80],
+          [116.21, 40.81]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "风电场支路3",
+        "type": "road",
+        "class": "secondary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [116.22, 40.80],
+          [116.22, 40.79]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "湖泊",
+        "type": "water"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.205, 40.802],
+            [116.208, 40.802],
+            [116.208, 40.80],
+            [116.205, 40.80],
+            [116.205, 40.802]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "植被区1",
+        "type": "vegetation",
+        "density": "high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.195, 40.805],
+            [116.198, 40.805],
+            [116.198, 40.803],
+            [116.195, 40.803],
+            [116.195, 40.805]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "植被区2",
+        "type": "vegetation",
+        "density": "medium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.222, 40.805],
+            [116.225, 40.805],
+            [116.225, 40.803],
+            [116.222, 40.803],
+            [116.222, 40.805]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "控制中心",
+        "type": "building",
+        "function": "control"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.21, 40.80]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "无人机停机坪",
+        "type": "building",
+        "function": "drone_base"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.205, 40.80]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "变电站",
+        "type": "building",
+        "function": "substation"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.215, 40.80]
+      }
+    }
+  ]
+}
